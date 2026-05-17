@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Benchmark (5 years)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "partition_pruning.benchmark",
+      "args": ["--years", "5", "--files-per-day", "2"],
+      "env": { "PYTHONPATH": "${workspaceFolder}" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Prune single month",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "partition_pruning.cli",
+      "args": ["prune", "--start", "2023-06-01", "--end", "2023-06-30", "--show-files"],
+      "env": { "PYTHONPATH": "${workspaceFolder}" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Trace binary search steps",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "partition_pruning.cli",
+      "args": ["trace", "--start", "2023-06-01", "--end", "2023-06-30"],
+      "env": { "PYTHONPATH": "${workspaceFolder}" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Save output files",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "partition_pruning.cli",
+      "args": ["save"],
+      "env": { "PYTHONPATH": "${workspaceFolder}" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run All Tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests/", "-v"],
+      "env": { "PYTHONPATH": "${workspaceFolder}" },
+      "console": "integratedTerminal"
+    }
+  ]
+}

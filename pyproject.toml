@@ -1,0 +1,39 @@
+[build-system]
+requires      = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name            = "partition-pruning"
+version         = "1.0.0"
+description     = "Binary search partition pruning — simulates Delta Lake file skipping."
+readme          = "README.md"
+license         = { text = "MIT" }
+requires-python = ">=3.9"
+keywords        = ["binary-search", "partition-pruning", "delta-lake", "databricks", "dsa", "data-engineering"]
+dependencies    = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1"]
+
+[project.scripts]
+partition-pruning  = "partition_pruning.cli:main"
+partition-bench    = "partition_pruning.benchmark:main"
+
+[project.urls]
+Homepage = "https://github.com/YOUR_USERNAME/partition-pruning-dsa"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.pytest.ini_options]
+testpaths     = ["tests"]
+addopts       = "-v --tb=short"
+log_cli       = true
+log_cli_level = "WARNING"
+
+[tool.coverage.run]
+source = ["partition_pruning"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under   = 85
